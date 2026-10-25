@@ -1,0 +1,16 @@
+[Unit]
+Description=OmniCore console
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=@ROOT@
+EnvironmentFile=-/etc/omnicore/ops.env
+Environment=OMNICORE_HOST=0.0.0.0
+ExecStart=@NODE@ scripts/ops/serve.mjs
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+node_modules
+.vercel
+.git
+screenshots
+artifacts
+attachments
+*.zip
+.grok/skills
+.grok/references
+.grok/preview.log
+.grok/status
+**/.DS_Store

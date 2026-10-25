@@ -1,0 +1,25 @@
+# OmniCore console. From the repo: docker compose -f deploy/docker-compose.yml up -d --build
+services:
+  console:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: omnicore:local
+    restart: unless-stopped
+    ports:
+      - "${OMNICORE_PUBLISH:-8080}:8080"
+    environment:
+      OMNICORE_HOST: 0.0.0.0
+      OMNICORE_PORT: "8080"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 40s

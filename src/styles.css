@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-ink: #090d11;
+  --color-canvas: #10161c;
+  --color-panel: #172029;
+  --color-raised: #1e2a35;
+  --color-line: #2c3b49;
+  --color-fg: #e7eef4;
+  --color-muted: #a8b8c7;
+  --color-faint: #7d90a3;
+  --color-copper: #e08a3c;
+  --color-copper-ink: #1c1208;
+  --color-ok: #3cbf86;
+  --color-warn: #e0b03c;
+  --color-crit: #e25d4c;
+  --color-info: #6aa6d6;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  --shadow-ring: 0 0 0 1px rgba(231, 238, 244, 0.08);
+  --shadow-ring-strong: 0 0 0 1px rgba(224, 138, 60, 0.7);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-copper);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-copper) 35%, transparent);
+    color: var(--color-fg);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .live-dot {
+    animation: live-pulse 2.2s ease-in-out infinite;
+  }
+}
+
+@keyframes live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot {
+    animation: none;
+  }
+}

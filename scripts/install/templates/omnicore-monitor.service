@@ -1,0 +1,14 @@
+[Unit]
+Description=OmniCore monitor
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/omnicore/ops.env
+ExecStart=@ROOT@/scripts/ops/monitor.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

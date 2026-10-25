@@ -1,0 +1,18 @@
+node_modules
+.vercel
+dist
+.output
+screenshots
+artifacts
+attachments
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Builder-only. The auth flag stays; skills, logs, and agent notes do not.
+.grok/*
+!.grok/app-env.json
+AGENTS.md
+AGENTS.project.md
